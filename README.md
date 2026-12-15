@@ -66,6 +66,7 @@ OpenAPI: `backend/app/openapi.yaml`
 - Bills: CRUD `/bills`, pay/mark `/bills/{id}/pay`
 - Reminders: CRUD `/reminders`, trigger `/reminders/run`
 - Insights: `/insights/monthly`, `/insights/budget-suggestion`
+- Weekly digest: `GET /insights/weekly-digest` (alias `GET /digest/weekly`) — deterministic Monday-Sunday summary vs previous week (totals, net flow, savings rate, category breakdown with week-over-week change, daily breakdown, top expenses, upcoming bills, insights). Query params: `week_start=YYYY-MM-DD` (any date in the week; defaults to current week), `currency=INR` (defaults to the user's preferred currency).
 
 ## MVP UI/UX Plan
 - Auth screens: register/login.

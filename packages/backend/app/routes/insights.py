@@ -2,6 +2,7 @@ from datetime import date
 from flask import Blueprint, jsonify, request
 from flask_jwt_extended import jwt_required, get_jwt_identity
 from ..services.ai import monthly_budget_suggestion
+from ..services.digest import weekly_digest
 import logging
 
 bp = Blueprint("insights", __name__)
@@ -23,3 +24,19 @@ def budget_suggestion():
     )
     logger.info("Budget suggestion served user=%s month=%s", uid, ym)
     return jsonify(suggestion)
+
+
+@bp.get("/weekly-digest")
+@jwt_required()
+def weekly_digest_route():
+    uid = int(get_jwt_identity())
+    try:
+        payload = weekly_digest(
+            uid,
+            week_start=request.args.get("week_start") or request.args.get("week"),
+            currency=request.args.get("currency"),
+        )
+    except ValueError as exc:
+        return jsonify(error=str(exc)), 400
+    logger.info("Weekly digest served user=%s week=%s", uid, payload["week"])
+    return jsonify(payload)
